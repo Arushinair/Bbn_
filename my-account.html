@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account - Bbn Club</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="search-bar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" placeholder="Search entire store here...">
+            </div>
+            
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <img src="images/logo-f.png" alt="Bbn Club" style="height: 50px; width: auto; object-fit: contain;">
+                </a>
+            </div>
+            
+            <div class="header-icons">
+                <a href="my-account.html">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+                <a href="wishlist.html">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                </a>
+                <a href="cart.html">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                </a>
+                <a href="tel:+917965218888">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                </a>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="menu-icon">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- My Account Page Content -->
+    <main class="my-account-page">
+        <div class="account-container">
+            <!-- Tabs -->
+            <div class="account-tabs">
+                <button class="account-tab account-tab-active" data-tab="login" onclick="switchTab('login')">
+                    Login
+                </button>
+                <button class="account-tab account-tab-inactive" data-tab="register" onclick="switchTab('register')">
+                    Register
+                </button>
+            </div>
+
+            <!-- Login Form -->
+            <div class="account-form-container" id="loginForm">
+                <h2 class="account-form-title">Login Your Account</h2>
+                <form class="account-form" id="loginAccountForm">
+                    <div class="account-form-group">
+                        <input type="email" id="loginEmail" name="email" class="account-input" placeholder="Email Address" required>
+                    </div>
+                    <div class="account-form-group account-form-group-password">
+                        <input type="password" id="loginPassword" name="password" class="account-input" placeholder="Password" required>
+                        <a href="#" class="forgot-password-link">Forgot?</a>
+                    </div>
+                    <div class="account-checkbox-group">
+                        <input type="checkbox" id="loginAgree" name="agree" class="account-checkbox" required>
+                        <label for="loginAgree" class="account-checkbox-label">
+                            By using this form you agree with the storage and handling of your data by this website.
+                        </label>
+                    </div>
+                    <button type="submit" class="account-submit-button">LOGIN</button>
+                </form>
+            </div>
+
+            <!-- Register Form -->
+            <div class="account-form-container account-form-hidden" id="registerForm">
+                <form class="register-form" id="registerAccountForm">
+                    <div class="register-form-columns">
+                        <!-- Left Column: Personal Information -->
+                        <div class="register-column">
+                            <h3 class="register-column-title">Personal Information</h3>
+                            <div class="account-form-group">
+                                <label for="registerFirstName" class="form-label">
+                                    First Name<span class="required-asterisk">*</span>
+                                </label>
+                                <input type="text" id="registerFirstName" name="firstName" class="account-input" required>
+                            </div>
+                            <div class="account-form-group">
+                                <label for="registerLastName" class="form-label">
+                                    Last Name<span class="required-asterisk">*</span>
+                                </label>
+                                <input type="text" id="registerLastName" name="lastName" class="account-input" required>
+                            </div>
+                            <div class="account-checkbox-group">
+                                <input type="checkbox" id="newsletter" name="newsletter" class="account-checkbox">
+                                <label for="newsletter" class="account-checkbox-label">
+                                    Sign Up for Newsletter
+                                </label>
+                            </div>
+                            <div class="account-form-group">
+                                <input type="text" id="registerOptional" name="optional" class="account-input" placeholder="">
+                            </div>
+                            <div class="account-form-group">
+                                <label for="registerGender" class="form-label">Gender</label>
+                                <select id="registerGender" name="gender" class="account-input account-select">
+                                    <option value="">Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                    <option value="prefer-not-to-say">Prefer not to say</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Sign-in Information -->
+                        <div class="register-column">
+                            <h3 class="register-column-title">Sign-in Information</h3>
+                            <div class="account-form-group">
+                                <label for="registerEmail" class="form-label">
+                                    Email<span class="required-asterisk">*</span>
+                                </label>
+                                <input type="email" id="registerEmail" name="email" class="account-input" required>
+                            </div>
+                            <div class="account-form-group">
+                                <label for="registerPassword" class="form-label">Password</label>
+                                <input type="password" id="registerPassword" name="password" class="account-input" required>
+                                <div class="password-strength" id="passwordStrength">Password Strength: No Password</div>
+                            </div>
+                            <div class="account-form-group">
+                                <label for="registerConfirmPassword" class="form-label">
+                                    Confirm Password<span class="required-asterisk">*</span>
+                                </label>
+                                <input type="password" id="registerConfirmPassword" name="confirmPassword" class="account-input" required>
+                            </div>
+                            <div class="account-checkbox-group">
+                                <input type="checkbox" id="registerAgree" name="agree" class="account-checkbox" required>
+                                <label for="registerAgree" class="account-checkbox-label">
+                                    By using this form you agree with the storage and handling of your data by this website.
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="account-submit-button">CREATE AN ACCOUNT</button>
+                    <div class="have-account-link">
+                        <a href="#" onclick="switchTab('login'); return false;">Have an account?</a>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Back to Home Link -->
+            <div class="back-to-home">
+                <a href="index.html" class="back-to-home-link">Back to Home</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <!-- Column 1: Contact Information -->
+                <div class="footer-column">
+                    <div class="contact-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        <span>205, Queens Palace Housing Society Ground floor, Water-field Road Bandra west, Mumbai - 400050.</span>
+                    </div>
+                    <div class="contact-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <span>help@bbn.club</span>
+                    </div>
+                    <div class="contact-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                        <span>079652 18888</span>
+                    </div>
+                </div>
+
+                <!-- Column 2: May We Help You -->
+                <div class="footer-column">
+                    <h3 class="footer-heading">MAY WE HELP YOU?</h3>
+                    <ul class="footer-links">
+                        <li><a href="about-us.html">About Us</a></li>
+                        <li><a href="contact-us.html">Contact Us</a></li>
+                        <li><a href="my-account.html">My Account</a></li>
+                        <li><a href="faq.html">FAQ's</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="refunds-cancellations.html">Refunds & Cancellations</a></li>
+                        <li><a href="shipping-policy.html">Shipping Policy</a></li>
+                        <li><a href="terms-conditions.html">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Online Shop -->
+                <div class="footer-column">
+                    <h3 class="footer-heading">ONLINE SHOP</h3>
+                                        <ul class="footer-links">
+                        <li><a href="topwear.html">Topwear</a></li>
+                        <li><a href="bottomwear.html">Bottomwear</a></li>
+                        <li><a href="outerwear.html">Outerwear</a></li>
+                        <li><a href="fragrance.html">Fragrance</a></li><li><a href="our-stores.html">Our Stores</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Strip: Copyright and Social Media -->
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <span>©2025 <strong>Bbn.club</strong>. All rights reserved.</span>
+                </div>
+                <div class="footer-social">
+                    <a href="#" class="social-icon" aria-label="Facebook">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="YouTube">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.42a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.42 8.6.42 8.6.42s6.88 0 8.6-.42a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                            <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function switchTab(tab) {
+            // Update tabs
+            const tabs = document.querySelectorAll('.account-tab');
+            tabs.forEach(t => {
+                if (t.dataset.tab === tab) {
+                    t.classList.remove('account-tab-inactive');
+                    t.classList.add('account-tab-active');
+                } else {
+                    t.classList.remove('account-tab-active');
+                    t.classList.add('account-tab-inactive');
+                }
+            });
+
+            // Update forms
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            
+            if (tab === 'login') {
+                loginForm.classList.remove('account-form-hidden');
+                registerForm.classList.add('account-form-hidden');
+            } else {
+                loginForm.classList.add('account-form-hidden');
+                registerForm.classList.remove('account-form-hidden');
+            }
+        }
+
+        // Get or initialize registered users from localStorage
+        function getRegisteredUsers() {
+            const users = localStorage.getItem('registeredUsers');
+            return users ? JSON.parse(users) : [];
+        }
+
+        // Save registered user to localStorage
+        function saveRegisteredUser(userData) {
+            const users = getRegisteredUsers();
+            // Check if email already exists
+            const existingUser = users.find(u => u.email === userData.email);
+            if (existingUser) {
+                return false; // Email already registered
+            }
+            users.push(userData);
+            localStorage.setItem('registeredUsers', JSON.stringify(users));
+            return true;
+        }
+
+        // Check if email is registered
+        function isEmailRegistered(email) {
+            const users = getRegisteredUsers();
+            return users.some(u => u.email.toLowerCase() === email.toLowerCase());
+        }
+
+        // Verify login credentials
+        function verifyLogin(email, password) {
+            const users = getRegisteredUsers();
+            const user = users.find(u => u.email.toLowerCase() === email.toLowerCase());
+            if (!user) {
+                return { success: false, message: 'This email address is not registered. Please register first.' };
+            }
+            if (user.password !== password) {
+                return { success: false, message: 'Incorrect password. Please try again.' };
+            }
+            return { success: true, user: user };
+        }
+
+        // Handle login form submission
+        document.getElementById('loginAccountForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            // Check if email is registered
+            if (!isEmailRegistered(email)) {
+                alert('This email address is not registered. Please register first or use a different email address.');
+                return;
+            }
+
+            // Verify credentials
+            const result = verifyLogin(email, password);
+            if (result.success) {
+                // Store logged in user
+                localStorage.setItem('currentUser', JSON.stringify(result.user));
+                alert('Login successful! Welcome back, ' + result.user.firstName + '!');
+                // Redirect to home or dashboard
+                window.location.href = 'index.html';
+            } else {
+                alert(result.message);
+            }
+        });
+
+        // Handle registration form submission
+        document.getElementById('registerAccountForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const firstName = document.getElementById('registerFirstName').value.trim();
+            const lastName = document.getElementById('registerLastName').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirmPassword').value;
+            const gender = document.getElementById('registerGender').value;
+            const newsletter = document.getElementById('newsletter').checked;
+            
+            // Validate password match
+            if (password !== confirmPassword) {
+                alert('Passwords do not match! Please try again.');
+                return;
+            }
+
+            // Check if email is already registered
+            if (isEmailRegistered(email)) {
+                alert('This email address is already registered. Please use a different email or try logging in.');
+                return;
+            }
+
+            // Create user object
+            const userData = {
+                firstName: firstName,
+                lastName: lastName,
+                email: email,
+                password: password, // In production, this should be hashed
+                gender: gender,
+                newsletter: newsletter,
+                registeredAt: new Date().toISOString()
+            };
+
+            // Save user
+            if (saveRegisteredUser(userData)) {
+                alert('Registration successful! You can now login with your email and password.');
+                // Switch to login tab
+                switchTab('login');
+                // Pre-fill email in login form
+                document.getElementById('loginEmail').value = email;
+            } else {
+                alert('Registration failed. This email may already be registered.');
+            }
+        });
+
+        // Password strength indicator
+        const passwordInput = document.getElementById('registerPassword');
+        const passwordStrength = document.getElementById('passwordStrength');
+        
+        if (passwordInput && passwordStrength) {
+            passwordInput.addEventListener('input', function() {
+                const password = this.value;
+                if (password.length === 0) {
+                    passwordStrength.textContent = 'Password Strength: No Password';
+                    passwordStrength.style.color = '#999';
+                } else if (password.length < 6) {
+                    passwordStrength.textContent = 'Password Strength: Weak';
+                    passwordStrength.style.color = '#DC2626';
+                } else if (password.length < 10) {
+                    passwordStrength.textContent = 'Password Strength: Medium';
+                    passwordStrength.style.color = '#f59e0b';
+                } else {
+                    passwordStrength.textContent = 'Password Strength: Strong';
+                    passwordStrength.style.color = '#10b981';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Bbn Club</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .checkout-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        .checkout-modal.show {
+            display: flex;
+        }
+        .checkout-modal-content {
+            background: #ffffff;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem auto;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .checkout-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e5e5e5;
+        }
+        .checkout-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #DC2626;
+        }
+        .close-btn {
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .order-summary-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            cursor: pointer;
+        }
+        .order-summary-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        .coupon-section {
+            margin: 1.5rem 0;
+        }
+        .coupon-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e5e5e5;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+        .welcome-message {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            background: #f5f5f5;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+        .welcome-text {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        .edit-btn {
+            background: transparent;
+            border: none;
+            color: #DC2626;
+            cursor: pointer;
+            font-size: 0.9rem;
+            text-decoration: underline;
+        }
+        .delivery-address {
+            background: #f9f9f9;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+        }
+        .address-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        .address-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        .address-text {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+        .contact-info {
+            font-size: 0.85rem;
+            color: #666;
+        }
+        .payment-options {
+            margin-top: 2rem;
+        }
+        .payment-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border: 1px solid #e5e5e5;
+            border-radius: 4px;
+            margin-bottom: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #ffffff;
+        }
+        .payment-option:hover {
+            border-color: #DC2626;
+        }
+        .payment-option.selected {
+            border-color: #DC2626;
+            background: #fef2f2;
+        }
+        .payment-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: 1;
+        }
+        .payment-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        .payment-icon.upi {
+            background: #22c55e;
+            color: #ffffff;
+        }
+        .payment-icon.card {
+            background: #DC2626;
+            color: #ffffff;
+        }
+        .payment-icon.cod {
+            background: #f5f5f5;
+            color: #666;
+        }
+        .payment-info {
+            flex: 1;
+        }
+        .payment-name {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 0.25rem;
+        }
+        .payment-discount {
+            font-size: 0.85rem;
+            color: #22c55e;
+            margin-bottom: 0.25rem;
+        }
+        .payment-price {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .original-price {
+            font-size: 0.9rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+        .final-price {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+        .payment-arrow {
+            color: #666;
+            font-size: 1.2rem;
+        }
+        .coming-soon {
+            font-size: 0.75rem;
+            color: #DC2626;
+            margin-top: 0.25rem;
+            font-style: italic;
+        }
+        .checkout-footer {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e5e5e5;
+            text-align: center;
+        }
+        .footer-links {
+            font-size: 0.75rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        .footer-links a {
+            color: #666;
+            text-decoration: none;
+        }
+        .security-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.5rem;
+        }
+        .badge {
+            font-size: 0.7rem;
+            color: #666;
+            padding: 0.25rem 0.5rem;
+            background: #f5f5f5;
+            border-radius: 4px;
+        }
+        .powered-by {
+            font-size: 0.7rem;
+            color: #999;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="search-bar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" placeholder="Search entire store here...">
+            </div>
+            
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <img src="images/logo.png" alt="Bbn Club" style="height: 50px; width: auto; object-fit: contain;">
+                </a>
+            </div>
+            
+            <div class="header-icons">
+                <a href="login.html">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+                <a href="wishlist.html">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                </a>
+                <a href="cart.html">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                </a>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- Cart Section -->
+    <section style="padding: 4rem 2rem; min-height: 60vh; background: #fafafa;">
+        <div style="max-width: 1400px; margin: 0 auto;">
+            <h1 style="font-size: 3rem; margin-bottom: 2rem; color: #1a1a1a;">Shopping Cart</h1>
+            
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 3rem; margin-top: 2rem;">
+                <!-- Cart Items -->
+                <div class="cart-items-container" style="background: #ffffff; padding: 2rem; border-radius: 8px;">
+                    
+                </div>
+                
+                <!-- Order Summary -->
+                <div style="background: #ffffff; padding: 2rem; border-radius: 8px; height: fit-content;">
+                    <h2 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: #1a1a1a;">Order Summary</h2>
+                    
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; color: #666;">
+                        <span>Subtotal</span>
+                        <span>₹5,298.00</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; color: #666;">
+                        <span>Shipping</span>
+                        <span>Free</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem; padding-top: 1rem; border-top: 1px solid #e5e5e5; font-size: 1.25rem; font-weight: 600; color: #1a1a1a;">
+                        <span>Total</span>
+                        <span>₹5,298.00</span>
+                    </div>
+                    
+                    <button onclick="openCheckoutModal()" style="width: 100%; padding: 1rem; background: #1a1a1a; color: #ffffff; border: none; border-radius: 4px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.3s; text-transform: uppercase; letter-spacing: 0.05em;" onmouseover="this.style.background='#333'" onmouseout="this.style.background='#1a1a1a'">
+                        Proceed to Checkout
+                    </button>
+                    
+                    <a href="index.html" style="display: block; text-align: center; margin-top: 1rem; color: #666; text-decoration: none; font-size: 0.9rem;">Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Modal -->
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="checkout-modal-content">
+            <div class="checkout-header">
+                <div class="checkout-logo">Bbn Club</div>
+                <button class="close-btn" onclick="closeCheckoutModal()">&times;</button>
+            </div>
+            
+            <!-- Order Summary -->
+            <div class="order-summary-header">
+                <div class="order-summary-title">Order Summary</div>
+                <div id="orderTotal" style="font-size: 1.1rem; font-weight: 600; color: #1a1a1a;">₹0.00</div>
+            </div>
+            
+            <!-- Coupon Code -->
+            <div class="coupon-section">
+                <input type="text" class="coupon-input" placeholder="ENTER COUPON CODE">
+                <div class="welcome-message">
+                    <span class="welcome-text">Hey! Welcome back <span id="userPhone">84480 29264</span></span>
+                    <button class="edit-btn">Edit</button>
+                </div>
+            </div>
+            
+            <!-- Delivery Address -->
+            <div class="delivery-address">
+                <div class="address-header">
+                    <div class="address-title">Deliver To</div>
+                    <button class="edit-btn">Edit</button>
+                </div>
+                <div class="address-text" id="deliveryAddress">
+                    H\303 tower H arihant abode, GAUTAM BUDDHA NAGAR, UTTAR PRADESH, 203207
+                </div>
+                <div class="contact-info" id="contactInfo">
+                    arushinair009@gmail.com | 8448029264
+                </div>
+            </div>
+            
+            <!-- Payment Options -->
+            <div class="payment-options">
+                <div class="payment-option" onclick="selectPayment('upi')" id="payment-upi">
+                    <div class="payment-left">
+                        <div class="payment-icon upi">UPI</div>
+                        <div class="payment-info">
+                            <div class="payment-name">UPI</div>
+                            <div class="payment-discount" id="discount-upi">₹0.00 discount applied</div>
+                            <div class="payment-price">
+                                <span class="original-price" id="original-upi">₹0.00</span>
+                                <span class="final-price" id="final-upi">₹0.00</span>
+                            </div>
+                            <div class="coming-soon">Coming Soon - Under Integration</div>
+                        </div>
+                    </div>
+                    <div class="payment-arrow">→</div>
+                </div>
+                
+                <div class="payment-option" onclick="selectPayment('card')" id="payment-card">
+                    <div class="payment-left">
+                        <div class="payment-icon card">💳</div>
+                        <div class="payment-info">
+                            <div class="payment-name">Debit/Credit Cards</div>
+                            <div class="payment-discount" id="discount-card">₹0.00 discount applied</div>
+                            <div class="payment-price">
+                                <span class="original-price" id="original-card">₹0.00</span>
+                                <span class="final-price" id="final-card">₹0.00</span>
+                            </div>
+                            <div class="coming-soon">Coming Soon - Under Integration</div>
+                        </div>
+                    </div>
+                    <div class="payment-arrow">→</div>
+                </div>
+                
+                <div class="payment-option" onclick="selectPayment('cod')" id="payment-cod">
+                    <div class="payment-left">
+                        <div class="payment-icon cod">💰</div>
+                        <div class="payment-info">
+                            <div class="payment-name">Cash on Delivery</div>
+                            <div class="payment-price">
+                                <span class="final-price" id="final-cod">₹0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="payment-arrow">→</div>
+                </div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="checkout-footer">
+                <div class="footer-links">
+                    <a href="terms-conditions.html">T&C</a> | <a href="privacy-policy.html">Privacy</a>
+                </div>
+                <div class="security-badges">
+                    <span class="badge">PCI DSS Certified</span>
+                    <span class="badge">Secured Payments</span>
+                    <span class="badge">Verified Merchant</span>
+                </div>
+                <div class="powered-by">Powered By GoKwik</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <!-- Column 1: Contact Information -->
+                <div class="footer-column">
+                    <div class="contact-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        <span>205, Queens Palace Housing Society Ground floor, Water-field Road Bandra west, Mumbai - 400050.</span>
+                    </div>
+                    <div class="contact-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <span>help@bbn.club</span>
+                    </div>
+                    <div class="contact-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                        <span>079652 18888</span>
+                    </div>
+                </div>
+
+                <!-- Column 2: May We Help You -->
+                <div class="footer-column">
+                    <h3 class="footer-heading">MAY WE HELP YOU?</h3>
+                    <ul class="footer-links">
+                        <li><a href="about-us.html">About Us</a></li>
+                        <li><a href="contact-us.html">Contact Us</a></li>
+                        <li><a href="my-account.html">My Account</a></li>
+                        <li><a href="faq.html">FAQ's</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="refunds-cancellations.html">Refunds & Cancellations</a></li>
+                        <li><a href="shipping-policy.html">Shipping Policy</a></li>
+                        <li><a href="terms-conditions.html">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Online Shop -->
+                <div class="footer-column">
+                    <h3 class="footer-heading">ONLINE SHOP</h3>
+                                        <ul class="footer-links">
+                        <li><a href="topwear.html">Topwear</a></li>
+                        <li><a href="bottomwear.html">Bottomwear</a></li>
+                        <li><a href="outerwear.html">Outerwear</a></li>
+                        <li><a href="fragrance.html">Fragrance</a></li><li><a href="our-stores.html">Our Stores</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Strip: Copyright and Social Media -->
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <span>©2025 <strong>Bbn.club</strong>. All rights reserved.</span>
+                </div>
+                <div class="footer-social">
+                    <a href="#" class="social-icon" aria-label="Facebook">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="YouTube">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.42a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.42 8.6.42 8.6.42s6.88 0 8.6-.42a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                            <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        function loadCart() {
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            const cartItemsContainer = document.querySelector('.cart-items-container') || document.querySelector('div[style*="background: #ffffff; padding: 2rem"]');
+            
+            if (!cartItemsContainer) return;
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p style="color: #666; font-size: 1.1rem; text-align: center; padding: 3rem;">Your cart is empty.</p>';
+                updateOrderSummary([]);
+                return;
+            }
+            
+            let total = 0;
+            cartItemsContainer.innerHTML = cart.map((item, index) => {
+                const itemPrice = parseFloat(item.price) || 0;
+                const price = itemPrice * (item.quantity || 1);
+                total += price;
+                return `
+                    <div style="display: flex; gap: 1.5rem; padding-bottom: 2rem; border-bottom: 1px solid #e5e5e5; margin-bottom: 2rem;">
+                        <div class="product-image" style="width: 150px; height: 150px; flex-shrink: 0; background-image: url('${item.image}'); background-size: cover; background-position: center;"></div>
+                        <div style="flex: 1;">
+                            <h3 style="font-size: 1.25rem; margin-bottom: 0.5rem; color: #1a1a1a;">${item.name}</h3>
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <label style="color: #666;">Quantity:</label>
+                                    <div style="display: flex; align-items: center; border: 1px solid #e5e5e5; border-radius: 4px;">
+                                        <button onclick="updateQuantity(${index}, -1)" style="padding: 0.5rem 1rem; background: transparent; border: none; cursor: pointer; color: #666;">-</button>
+                                        <span style="padding: 0.5rem 1rem; min-width: 40px; text-align: center;">${item.quantity || 1}</span>
+                                        <button onclick="updateQuantity(${index}, 1)" style="padding: 0.5rem 1rem; background: transparent; border: none; cursor: pointer; color: #666;">+</button>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p style="font-size: 1.25rem; font-weight: 600; color: #1a1a1a;">₹${price.toLocaleString('en-IN')}.00</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart(${index})" style="background: transparent; border: none; cursor: pointer; color: #999; padding: 0.5rem;" title="Remove">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+            
+            updateOrderSummary(cart);
+        }
+        
+        function updateQuantity(index, change) {
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            cart[index].quantity = (cart[index].quantity || 1) + change;
+            if (cart[index].quantity < 1) cart[index].quantity = 1;
+            localStorage.setItem('cart', JSON.stringify(cart));
+            loadCart();
+        }
+        
+        function removeFromCart(index) {
+            let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            loadCart();
+        }
+        
+        function updateOrderSummary(cart) {
+            const subtotal = cart.reduce((sum, item) => sum + ((parseFloat(item.price) || 0) * (item.quantity || 1)), 0);
+            const totalElement = document.querySelector('div[style*="font-size: 1.25rem; font-weight: 600"]');
+            if (totalElement && totalElement.textContent.includes('Total')) {
+                totalElement.innerHTML = `<span>Total</span><span>₹${subtotal.toLocaleString('en-IN')}.00</span>`;
+            }
+            // Update subtotal if exists
+            const subtotalElements = document.querySelectorAll('div[style*="justify-content: space-between"]');
+            subtotalElements.forEach(el => {
+                if (el.textContent.includes('Subtotal')) {
+                    el.innerHTML = `<span>Subtotal</span><span>₹${subtotal.toLocaleString('en-IN')}.00</span>`;
+                }
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', loadCart);
+        
+        function openCheckoutModal() {
+            // Check if user is logged in
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            if (!user.email) {
+                // Redirect to signup if not logged in
+                window.location.href = 'signup.html?redirect=cart';
+                return;
+            }
+            
+            // Show modal
+            document.getElementById('checkoutModal').classList.add('show');
+            
+            // Load user info and update payment options
+            loadUserInfo();
+            const total = calculateOrderTotal();
+            updatePaymentOptions(total);
+        }
+        
+        function closeCheckoutModal() {
+            document.getElementById('checkoutModal').classList.remove('show');
+        }
+        
+        function selectPayment(method) {
+            // Remove selected class from all options
+            document.querySelectorAll('.payment-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked option
+            document.getElementById('payment-' + method).classList.add('selected');
+            
+            // Handle payment method selection
+            if (method === 'cod') {
+                // For Cash on Delivery, redirect to success page
+                window.location.href = 'order-success.html';
+            } else if (method === 'upi') {
+                alert('UPI payment is coming soon. Please use Cash on Delivery for now.');
+            } else {
+                alert('Payment gateway integration coming soon. Please use Cash on Delivery for now.');
+            }
+        }
+        
+        function calculateOrderTotal() {
+            // Get cart from localStorage
+            const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+            let total = 0;
+            
+            if (cart.length > 0) {
+                cart.forEach(item => {
+                    total += (parseFloat(item.price) || 0) * (item.quantity || 1);
+                });
+            }
+            
+            return total;
+        }
+        
+        function updatePaymentOptions(total) {
+            // Calculate discount (example: 2% discount)
+            const discount = Math.round(total * 0.02 * 100) / 100;
+            const discountedTotal = total - discount;
+            
+            // Update order total
+            document.getElementById('orderTotal').textContent = `₹${total.toLocaleString('en-IN')}.00`;
+            
+            // Update all payment options
+            const paymentMethods = ['upi', 'card'];
+            
+            paymentMethods.forEach(method => {
+                document.getElementById(`discount-${method}`).textContent = `₹${discount.toLocaleString('en-IN')}.00 discount applied`;
+                document.getElementById(`original-${method}`).textContent = `₹${total.toLocaleString('en-IN')}.00`;
+                document.getElementById(`final-${method}`).textContent = `₹${discountedTotal.toLocaleString('en-IN')}.00`;
+            });
+            
+            // Cash on Delivery (no discount)
+            document.getElementById('final-cod').textContent = `₹${total.toLocaleString('en-IN')}.00`;
+        }
+        
+        // Load user info if logged in
+        function loadUserInfo() {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            if (user.phone) {
+                document.getElementById('userPhone').textContent = user.phone;
+            }
+            if (user.email) {
+                const contactInfo = document.getElementById('contactInfo');
+                contactInfo.textContent = `${user.email} | ${user.phone || ''}`;
+            }
+            if (user.address) {
+                document.getElementById('deliveryAddress').textContent = user.address;
+            }
+        }
+        
+        // Close modal when clicking outside
+        document.addEventListener('click', function(event) {
+            const modal = document.getElementById('checkoutModal');
+            if (event.target === modal) {
+                closeCheckoutModal();
+            }
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bottomwear - Bbn Club</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="search-bar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <input type="text" placeholder="Search entire store here...">
+            </div>
+            
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit;">
+                    <img src="images/logo-f.png" alt="Bbn Club" style="height: 50px; width: auto; object-fit: contain;">
+                </a>
+            </div>
+            
+            <div class="header-icons">
+                <a href="my-account.html">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </a>
+                <a href="wishlist.html">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                </a>
+                <a href="cart.html">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                </a>
+                <a href="tel:+917965218888">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                </a>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="menu-icon">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- Bottomwear Page Content -->
+    <main class="category-page">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb-container">
+            <nav class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span class="breadcrumb-separator">></span>
+                <span class="breadcrumb-current">Bottomwear</span>
+            </nav>
+        </div>
+
+        <!-- Page Title -->
+        <div class="category-page-header">
+            <h1 class="category-page-title">Bottomwear</h1>
+        </div>
+
+        <!-- Product Listing Controls -->
+        <div class="category-controls">
+            <div class="category-items-count">
+                Items 1-15 of 15
+            </div>
+            <div class="category-controls-right">
+                <div class="category-filter-dropdown-wrapper">
+                    <div class="category-filter-dropdown" onclick="toggleFilterDropdown()">
+                        <span>Filter</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="category-filter-dropdown-menu" id="filterDropdown">
+                        <div class="filter-option" onclick="toggleFilterSubmenu('price')">
+                            FILTER BY PRICE
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: auto;">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                            <div class="filter-submenu" id="priceSubmenu">
+                                <div class="filter-submenu-option" onclick="applyFilter('price', '0-2000', event)">Under ₹2,000</div>
+                                <div class="filter-submenu-option" onclick="applyFilter('price', '2000-3000', event)">₹2,000 - ₹3,000</div>
+                                <div class="filter-submenu-option" onclick="applyFilter('price', '3000-4000', event)">₹3,000 - ₹4,000</div>
+                                <div class="filter-submenu-option" onclick="applyFilter('price', '4000+', event)">Above ₹4,000</div>
+                            </div>
+                        </div>
+                        <div class="filter-option" onclick="toggleFilterSubmenu('style')">
+                            FILTER BY STYLE
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: auto;">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                            <div class="filter-submenu" id="styleSubmenu">
+                                <div class="filter-submenu-option" onclick="applyFilter('style', 'sneakers', event)">Sneakers</div>
+                                <div class="filter-submenu-option" onclick="applyFilter('style', 'formal', event)">Formal</div>
+                                <div class="filter-submenu-option" onclick="applyFilter('style', 'casual', event)">Casual</div>
+                                <div class="filter-submenu-option" onclick="applyFilter('style', 'sports', event)">Sports</div>
+                            </div>
+                        </div>
+                        <div class="filter-option" onclick="toggleFilterSubmenu('color')">
+                            FILTER BY COLOR
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: auto;">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                            <div class="filter-submenu" id="colorSubmenu">
+                                <div class="filter-submenu-option" onclick="applyFilter('color', 'blue', event)">Blue</div>
+                                <div class="filter-submenu-option" onclick="applyFilter('color', 'black', event)">Black</div>
+                                <div class="filter-submenu-option" onclick="applyFilter('color', 'grey', event)">Grey</div>
+                                <div class="filter-submenu-option" onclick="applyFilter('color', 'beige', event)">Beige</div>
+                            </div>
+                        </div>
+                        <div class="filter-option" onclick="toggleFilterSubmenu('size')">
+                            FILTER BY SIZE
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: auto;">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                            <div class="filter-submenu" id="sizeSubmenu">
+                                <div class="filter-submenu-option" onclick="applyFilter('size', '6', event)">6</div>
+                                <div class="filter-submenu-option" onclick="applyFilter('size', '7', event)">7</div>
+                                <div class="filter-submenu-option" onclick="applyFilter('size', '8', event)">8</div>
+                                <div class="filter-submenu-option" onclick="applyFilter('size', '9', event)">9</div>
+                                <div class="filter-submenu-option" onclick="applyFilter('size', '10', event)">10</div>
+                                <div class="filter-submenu-option" onclick="applyFilter('size', '11', event)">11</div>
+                            </div>
+                        </div>
+                        <div class="filter-option" onclick="toggleFilterSubmenu('gender')">
+                            FILTER BY GENDER
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-left: auto;">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                            <div class="filter-submenu" id="genderSubmenu">
+                                <div class="filter-submenu-option" onclick="applyFilter('gender', 'men', event)">Men</div>
+                                <div class="filter-submenu-option" onclick="applyFilter('gender', 'women', event)">Women</div>
+                                <div class="filter-submenu-option" onclick="applyFilter('gender', 'unisex', event)">Unisex</div>
+                            </div>
+                        </div>
+                        <div class="filter-clear" onclick="clearAllFilters()" style="display: none;" id="clearFiltersBtn">
+                            CLEAR ALL FILTERS
+                        </div>
+                    </div>
+                </div>
+                <div class="category-sort-dropdown-wrapper">
+                    <div class="category-sort-dropdown" onclick="toggleSortDropdown()">
+                        <span>Sort By</span>
+                        <span class="sort-by-value" id="sortByValue">Position</span>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                    <div class="category-sort-dropdown-menu" id="sortDropdown">
+                        <div class="sort-option active" onclick="selectSortOption('Position', this)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Position</span>
+                        </div>
+                        <div class="sort-option" onclick="selectSortOption('Product Name', this)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity: 0;">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Product Name</span>
+                        </div>
+                        <div class="sort-option" onclick="selectSortOption('Price', this)">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity: 0;">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <span>Price</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="category-view-toggle">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="category-products-grid" id="productsGrid">
+            <a href="product-fashion-sandals.html" style="text-decoration: none; color: inherit;" data-price="400" data-style="casual" data-color="brown" data-gender="women" data-size="6,7,8,9">
+                <div class="category-product-card">
+                    <div class="category-product-image" style="background-image: url('images/fashion-sandals.png'); background-size: contain; background-position: center;"></div>
+                    <h4 class="category-product-name">Flare Fit Ankle Length Cotton Womens Jeans</h4>
+                    <p class="category-product-price">MRP ₹1,219.00 <span class="price-note">(Inclusive of All Taxes)</span></p>
+                </div>
+            </a>
+            <a href="product-pumps.html" style="text-decoration: none; color: inherit;" data-price="1599" data-style="formal" data-color="black" data-gender="women" data-size="6,7,8,9">
+                <div class="category-product-card">
+                    <div class="category-product-image" style="background-image: url('images/pumps.png'); background-size: contain; background-position: center;"></div>
+                    <h4 class="category-product-name">Women's Regular Fit High Rise Jeans</h4>
+                    <p class="category-product-price">MRP ₹2,399.00 <span class="price-note">(Inclusive of All Taxes)</span></p>
+                </div>
+            </a>
+            <a href="product-casual-slippers.html" style="text-decoration: none; color: inherit;" data-price="498" data-style="casual" data-color="brown" data-gender="unisex" data-size="7,8,9,10">
+                <div class="category-product-card">
+                    <div class="category-product-image" style="background-image: url('images/casual-slippers.png'); background-size: contain; background-position: center;"></div>
+                    <h4 class="category-product-name">Casual Slippers</h4>
+                    <p class="category-product-price">MRP ₹498.00 <span class="price-note">(Inclusive of All Taxes)</span></p>
+                </div>
+            </a>
+            <a href="product-casual-shoes.html" style="text-decoration: none; color: inherit;" data-price="1510" data-style="casual" data-color="brown" data-gender="men" data-size="8,9,10,11">
+                <div class="category-product-card">
+                    <div class="category-product-image" style="background-image: url('images/casual-shoes.png'); background-size: contain; background-position: center;"></div>
+                    <h4 class="category-product-name">Casual Shoes</h4>
+                    <p class="category-product-price">MRP ₹1,510.00 <span class="price-note">(Inclusive of All Taxes)</span></p>
+                </div>
+            </a>
+            <a href="product-boots.html" style="text-decoration: none; color: inherit;" data-price="999" data-style="casual" data-color="black" data-gender="unisex" data-size="7,8,9,10">
+                <div class="category-product-card">
+                    <div class="category-product-image" style="background-image: url('images/boots.png'); background-size: contain; background-position: center;"></div>
+                    <h4 class="category-product-name">Boots</h4>
+                    <p class="category-product-price">MRP ₹999.00 <span class="price-note">(Inclusive of All Taxes)</span></p>
+                </div>
+            </a>
+            <a href="product-sports-shoes.html" style="text-decoration: none; color: inherit;" data-price="869" data-style="sports" data-color="white" data-gender="unisex" data-size="7,8,9,10,11">
+                <div class="category-product-card">
+                    <div class="category-product-image" style="background-image: url('images/sports-shoes.png'); background-size: contain; background-position: center;"></div>
+                    <h4 class="category-product-name">Sports Shoes</h4>
+                    <p class="category-product-price">MRP ₹869.00 <span class="price-note">(Inclusive of All Taxes)</span></p>
+                </div>
+            </a>
+            <a href="product-flip-flops.html" style="text-decoration: none; color: inherit;" data-price="599" data-style="casual" data-color="black" data-gender="unisex" data-size="7,8,9,10">
+                <div class="category-product-card">
+                    <div class="category-product-image" style="background-image: url('images/flip-flops.png'); background-size: contain; background-position: center;"></div>
+                    <h4 class="category-product-name">Flip-Flops</h4>
+                    <p class="category-product-price">MRP ₹599.00 <span class="price-note">(Inclusive of All Taxes)</span></p>
+                </div>
+            </a>
+            <a href="product-ballet-flats.html" style="text-decoration: none; color: inherit;" data-price="599" data-style="casual" data-color="black" data-gender="women" data-size="6,7,8,9">
+                <div class="category-product-card">
+                    <div class="category-product-image" style="background-image: url('images/ballet-flats.png'); background-size: contain; background-position: center;"></div>
+                    <h4 class="category-product-name">Ballet Flats</h4>
+                    <p class="category-product-price">MRP ₹599.00 <span class="price-note">(Inclusive of All Taxes)</span></p>
+                </div>
+            </a>
+            <a href="product-ethnic-footwear.html" style="text-decoration: none; color: inherit;" data-price="289" data-style="casual" data-color="brown" data-gender="women" data-size="6,7,8">
+                <div class="category-product-card">
+                    <div class="category-product-image" style="background-image: url('images/ethnic-footwear.png'); background-size: contain; background-position: center;"></div>
+                    <h4 class="category-product-name">Ethnic Footwear</h4>
+                    <p class="category-product-price">MRP ₹289.00 <span class="price-note">(Inclusive of All Taxes)</span></p>
+                </div>
+            </a>
+            <a href="product-formal-shoes.html" style="text-decoration: none; color: inherit;" data-price="849" data-style="formal" data-color="black" data-gender="men" data-size="8,9,10,11">
+                <div class="category-product-card">
+                    <div class="category-product-image" style="background-image: url('images/formal-shoes.png'); background-size: contain; background-position: center;"></div>
+                    <h4 class="category-product-name">Formal Shoes</h4>
+                    <p class="category-product-price">MRP ₹849.00 <span class="price-note">(Inclusive of All Taxes)</span></p>
+                </div>
+            </a>
+            <a href="product-running-sneakers.html" style="text-decoration: none; color: inherit;" data-price="1999" data-style="sports" data-color="white" data-gender="unisex" data-size="7,8,9,10,11">
+                <div class="category-product-card">
+                    <div class="category-product-image" style="background-image: url('images/running-sneakers.png'); background-size: contain; background-position: center;"></div>
+                    <h4 class="category-product-name">Running Sneakers</h4>
+                    <p class="category-product-price">MRP ₹1,999.00 <span class="price-note">(Inclusive of All Taxes)</span></p>
+                </div>
+            </a>
+            <a href="product-loafers.html" style="text-decoration: none; color: inherit;" data-price="2199" data-style="formal" data-color="brown" data-gender="men" data-size="8,9,10,11">
+                <div class="category-product-card">
+                    <div class="category-product-image" style="background-image: url('images/loafers.png'); background-size: contain; background-position: center;"></div>
+                    <h4 class="category-product-name">Loafers</h4>
+                    <p class="category-product-price">MRP ₹2,199.00 <span class="price-note">(Inclusive of All Taxes)</span></p>
+                </div>
+            </a>
+            <a href="product-high-top-sneakers.html" style="text-decoration: none; color: inherit;" data-price="2499" data-style="sneakers" data-color="black" data-gender="unisex" data-size="7,8,9,10,11">
+                <div class="category-product-card">
+                    <div class="category-product-image" style="background-image: url('images/high-top-sneakers.png'); background-size: contain; background-position: center;"></div>
+                    <h4 class="category-product-name">High-Top Sneakers</h4>
+                    <p class="category-product-price">MRP ₹2,499.00 <span class="price-note">(Inclusive of All Taxes)</span></p>
+                </div>
+            </a>
+            <a href="product-oxford-shoes.html" style="text-decoration: none; color: inherit;" data-price="2999" data-style="formal" data-color="black" data-gender="men" data-size="8,9,10,11">
+                <div class="category-product-card">
+                    <div class="category-product-image" style="background-image: url('images/oxford-shoes.png'); background-size: contain; background-position: center;"></div>
+                    <h4 class="category-product-name">Oxford Shoes</h4>
+                    <p class="category-product-price">MRP ₹2,999.00 <span class="price-note">(Inclusive of All Taxes)</span></p>
+                </div>
+            </a>
+            <a href="product-canvas-sneakers.html" style="text-decoration: none; color: inherit;" data-price="1299" data-style="sneakers" data-color="white" data-gender="unisex" data-size="7,8,9,10,11">
+                <div class="category-product-card">
+                    <div class="category-product-image" style="background-image: url('images/canvas-sneakers.png'); background-size: contain; background-position: center;"></div>
+                    <h4 class="category-product-name">Canvas Sneakers</h4>
+                    <p class="category-product-price">MRP ₹1,299.00 <span class="price-note">(Inclusive of All Taxes)</span></p>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <!-- Column 1: Contact Information -->
+                <div class="footer-column">
+                    <div class="contact-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        <span>205, Queens Palace Housing Society Ground floor, Water-field Road Bandra west, Mumbai - 400050.</span>
+                    </div>
+                    <div class="contact-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <span>help@bbn.club</span>
+                    </div>
+                    <div class="contact-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                        <span>079652 18888</span>
+                    </div>
+                </div>
+
+                <!-- Column 2: May We Help You -->
+                <div class="footer-column">
+                    <h3 class="footer-heading">MAY WE HELP YOU?</h3>
+                    <ul class="footer-links">
+                        <li><a href="about-us.html">About Us</a></li>
+                        <li><a href="contact-us.html">Contact Us</a></li>
+                        <li><a href="my-account.html">My Account</a></li>
+                        <li><a href="faq.html">FAQ's</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="refunds-cancellations.html">Refunds & Cancellations</a></li>
+                        <li><a href="shipping-policy.html">Shipping Policy</a></li>
+                        <li><a href="terms-conditions.html">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Online Shop -->
+                <div class="footer-column">
+                    <h3 class="footer-heading">ONLINE SHOP</h3>
+                                        <ul class="footer-links">
+                        <li><a href="topwear.html">Topwear</a></li>
+                        <li><a href="bottomwear.html">Bottomwear</a></li>
+                        <li><a href="outerwear.html">Outerwear</a></li>
+                        <li><a href="fragrance.html">Fragrance</a></li><li><a href="our-stores.html">Our Stores</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Strip: Copyright and Social Media -->
+            <div class="footer-bottom">
+                <div class="footer-copyright">
+                    <span>©2025 <strong>Bbn.club</strong>. All rights reserved.</span>
+                </div>
+                <div class="footer-social">
+                    <a href="#" class="social-icon" aria-label="Facebook">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="YouTube">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.42a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.42 8.6.42 8.6.42s6.88 0 8.6-.42a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                            <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Active filters
+        let activeFilters = {
+            price: null,
+            style: null,
+            color: null,
+            size: null,
+            gender: null
+        };
+
+        let currentSort = 'Position';
+
+        // Toggle Filter Dropdown
+        function toggleFilterDropdown() {
+            const filterDropdown = document.getElementById('filterDropdown');
+            const sortDropdown = document.getElementById('sortDropdown');
+            
+            // Close sort dropdown if open
+            if (sortDropdown.classList.contains('show')) {
+                sortDropdown.classList.remove('show');
+            }
+            
+            // Toggle filter dropdown
+            filterDropdown.classList.toggle('show');
+        }
+
+        // Toggle Filter Submenu
+        function toggleFilterSubmenu(type) {
+            event.stopPropagation();
+            const submenu = document.getElementById(type + 'Submenu');
+            const allSubmenus = document.querySelectorAll('.filter-submenu');
+            
+            // Close all other submenus
+            allSubmenus.forEach(menu => {
+                if (menu !== submenu) {
+                    menu.classList.remove('show');
+                }
+            });
+            
+            // Toggle current submenu
+            submenu.classList.toggle('show');
+        }
+
+        // Apply Filter
+        function applyFilter(type, value, event) {
+            event.stopPropagation();
+            
+            // Toggle filter
+            if (activeFilters[type] === value) {
+                activeFilters[type] = null;
+            } else {
+                activeFilters[type] = value;
+            }
+            
+            // Update UI
+            updateFilterUI();
+            
+            // Apply filters
+            filterAndSortProducts();
+        }
+
+        // Update Filter UI
+        function updateFilterUI() {
+            // Update active states in submenus
+            document.querySelectorAll('.filter-submenu-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            
+            // Mark active filters
+            Object.keys(activeFilters).forEach(type => {
+                if (activeFilters[type]) {
+                    const submenu = document.getElementById(type + 'Submenu');
+                    if (submenu) {
+                        submenu.querySelectorAll('.filter-submenu-option').forEach(option => {
+                            if (option.getAttribute('onclick').includes(activeFilters[type])) {
+                                option.classList.add('active');
+                            }
+                        });
+                    }
+                }
+            });
+            
+            // Show/hide clear filters button
+            const hasActiveFilters = Object.values(activeFilters).some(val => val !== null);
+            const clearBtn = document.getElementById('clearFiltersBtn');
+            if (clearBtn) {
+                clearBtn.style.display = hasActiveFilters ? 'block' : 'none';
+            }
+        }
+
+        // Clear All Filters
+        function clearAllFilters() {
+            activeFilters = {
+                price: null,
+                style: null,
+                color: null,
+                size: null,
+                gender: null
+            };
+            updateFilterUI();
+            filterAndSortProducts();
+        }
+
+        // Filter Products
+        function filterProducts() {
+            const products = document.querySelectorAll('#productsGrid > a');
+            let visibleCount = 0;
+            
+            products.forEach(product => {
+                let show = true;
+                
+                // Price filter
+                if (activeFilters.price) {
+                    const price = parseInt(product.getAttribute('data-price'));
+                    const priceFilter = activeFilters.price;
+                    
+                    if (priceFilter === '0-2000') {
+                        if (price >= 2000) show = false;
+                    } else if (priceFilter === '2000-3000') {
+                        if (price < 2000 || price >= 3000) show = false;
+                    } else if (priceFilter === '3000-4000') {
+                        if (price < 3000 || price >= 4000) show = false;
+                    } else if (priceFilter === '4000+') {
+                        if (price < 4000) show = false;
+                    }
+                }
+                
+                // Style filter
+                if (activeFilters.style && show) {
+                    const style = product.getAttribute('data-style');
+                    if (style !== activeFilters.style) show = false;
+                }
+                
+                // Color filter
+                if (activeFilters.color && show) {
+                    const color = product.getAttribute('data-color');
+                    if (color !== activeFilters.color) show = false;
+                }
+                
+                // Size filter
+                if (activeFilters.size && show) {
+                    const sizes = product.getAttribute('data-size').split(',');
+                    if (!sizes.includes(activeFilters.size)) show = false;
+                }
+                
+                // Gender filter
+                if (activeFilters.gender && show) {
+                    const gender = product.getAttribute('data-gender');
+                    if (gender !== activeFilters.gender) show = false;
+                }
+                
+                // Show/hide product
+                if (show) {
+                    product.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+            
+            // Update items count
+            updateItemsCount(visibleCount);
+        }
+
+        // Sort Products
+        function sortProducts() {
+            const productsGrid = document.getElementById('productsGrid');
+            const products = Array.from(productsGrid.querySelectorAll('a'));
+            
+            products.sort((a, b) => {
+                if (currentSort === 'Position') {
+                    // Keep original order
+                    return 0;
+                } else if (currentSort === 'Product Name') {
+                    const nameA = a.querySelector('.category-product-name').textContent.trim();
+                    const nameB = b.querySelector('.category-product-name').textContent.trim();
+                    return nameA.localeCompare(nameB);
+                } else if (currentSort === 'Price') {
+                    const priceA = parseInt(a.getAttribute('data-price'));
+                    const priceB = parseInt(b.getAttribute('data-price'));
+                    return priceA - priceB;
+                }
+                return 0;
+            });
+            
+            // Re-append sorted products
+            products.forEach(product => {
+                productsGrid.appendChild(product);
+            });
+        }
+
+        // Filter and Sort Products
+        function filterAndSortProducts() {
+            filterProducts();
+            sortProducts();
+        }
+
+        // Update Items Count
+        function updateItemsCount(count) {
+            const totalProducts = document.querySelectorAll('#productsGrid > a').length;
+            const itemsCountEl = document.querySelector('.category-items-count');
+            if (itemsCountEl) {
+                itemsCountEl.textContent = `Items 1-${count} of ${count}`;
+            }
+        }
+
+        // Toggle Sort Dropdown
+        function toggleSortDropdown() {
+            const sortDropdown = document.getElementById('sortDropdown');
+            const filterDropdown = document.getElementById('filterDropdown');
+            
+            // Close filter dropdown if open
+            if (filterDropdown.classList.contains('show')) {
+                filterDropdown.classList.remove('show');
+            }
+            
+            // Toggle sort dropdown
+            sortDropdown.classList.toggle('show');
+        }
+
+        // Select Sort Option
+        function selectSortOption(value, element) {
+            currentSort = value;
+            document.getElementById('sortByValue').textContent = value;
+            
+            // Update active state
+            const sortOptions = document.querySelectorAll('.sort-option');
+            sortOptions.forEach(option => {
+                option.classList.remove('active');
+                const checkIcon = option.querySelector('svg');
+                if (checkIcon) {
+                    checkIcon.style.opacity = '0';
+                }
+            });
+            
+            // Activate the clicked option
+            element.classList.add('active');
+            const activeCheckIcon = element.querySelector('svg');
+            if (activeCheckIcon) {
+                activeCheckIcon.style.opacity = '1';
+            }
+            
+            // Close dropdown
+            document.getElementById('sortDropdown').classList.remove('show');
+            
+            // Apply sorting
+            filterAndSortProducts();
+        }
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function(event) {
+            const filterWrapper = document.querySelector('.category-filter-dropdown-wrapper');
+            const sortWrapper = document.querySelector('.category-sort-dropdown-wrapper');
+            
+            if (!filterWrapper.contains(event.target)) {
+                document.getElementById('filterDropdown').classList.remove('show');
+                document.querySelectorAll('.filter-submenu').forEach(menu => {
+                    menu.classList.remove('show');
+                });
+            }
+            
+            if (!sortWrapper.contains(event.target)) {
+                document.getElementById('sortDropdown').classList.remove('show');
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateItemsCount(document.querySelectorAll('#productsGrid > a').length);
+        });
+    </script>
+</body>
+</html>

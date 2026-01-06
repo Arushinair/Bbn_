@@ -6,7 +6,7 @@
     <title>Shopping Cart - Bbn Club</title>
     <link rel="stylesheet" href="styles.css">
     <style>
-        .checkout-modal {
+        .address-modal {
             position: fixed;
             top: 0;
             left: 0;
@@ -17,6 +17,65 @@
             align-items: center;
             justify-content: center;
             z-index: 1000;
+            overflow-y: auto;
+        }
+        .address-modal.show {
+            display: flex;
+        }
+        .address-modal-content {
+            background: #ffffff;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 8px;
+            padding: 2rem;
+            margin: 2rem auto;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .address-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1a1a1a;
+        }
+        .form-group input,
+        .form-group textarea {
+            padding: 0.75rem;
+            border: 1px solid #e5e5e5;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-family: inherit;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .checkout-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1001;
             overflow-y: auto;
         }
         .checkout-modal.show {
@@ -233,24 +292,9 @@
             color: #666;
             text-decoration: none;
         }
-        .security-badges {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-bottom: 0.5rem;
-        }
-        .badge {
-            font-size: 0.7rem;
-            color: #666;
-            padding: 0.25rem 0.5rem;
-            background: #f5f5f5;
-            border-radius: 4px;
-        }
-        .powered-by {
-            font-size: 0.7rem;
-            color: #999;
-            margin-top: 0.5rem;
+        .footer-links a:hover {
+            color: #DC2626;
+            text-decoration: underline;
         }
     </style>
 </head>
@@ -258,17 +302,9 @@
     <!-- Header -->
     <header class="header">
         <div class="header-container">
-            <div class="search-bar">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <path d="m21 21-4.35-4.35"></path>
-                </svg>
-                <input type="text" placeholder="Search entire store here...">
-            </div>
-            
             <div class="logo">
                 <a href="index.html" style="text-decoration: none; color: inherit;">
-                    <img src="images/BBN-logo.png" alt="Bbn Club" style="height: 70px; width: auto; object-fit: contain;">
+                    <img src="images/BBN.png" alt="Bbn Club" style="height: 70px; width: auto; object-fit: contain;">
                 </a>
             </div>
             
@@ -279,18 +315,16 @@
                         <circle cx="12" cy="7" r="4"></circle>
                     </svg>
                 </a>
-                <a href="wishlist.html">
+                <a href="wishlist.html" id="wishlist-link">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                    </svg>
-                </a>
-                <a href="cart.html">
+                    </svg><span class="icon-badge hidden" id="wishlist-badge">0</span></a>
+                <a href="cart.html" id="cart-link">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <circle cx="9" cy="21" r="1"></circle>
                         <circle cx="20" cy="21" r="1"></circle>
                         <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-                    </svg>
-                </a>
+                    </svg><span class="icon-badge hidden" id="cart-badge">0</span></a>
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <line x1="3" y1="12" x2="21" y2="12"></line>
                     <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -328,7 +362,7 @@
                         <span>₹5,298.00</span>
                     </div>
                     
-                    <button onclick="openCheckoutModal()" style="width: 100%; padding: 1rem; background: #1a1a1a; color: #ffffff; border: none; border-radius: 4px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.3s; text-transform: uppercase; letter-spacing: 0.05em;" onmouseover="this.style.background='#333'" onmouseout="this.style.background='#1a1a1a'">
+                    <button onclick="openAddressModal()" style="width: 100%; padding: 1rem; background: #1a1a1a; color: #ffffff; border: none; border-radius: 4px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.3s; text-transform: uppercase; letter-spacing: 0.05em;" onmouseover="this.style.background='#333'" onmouseout="this.style.background='#1a1a1a'">
                         Proceed to Checkout
                     </button>
                     
@@ -356,7 +390,7 @@
             <div class="coupon-section">
                 <input type="text" class="coupon-input" placeholder="ENTER COUPON CODE">
                 <div class="welcome-message">
-                    <span class="welcome-text">Hey! Welcome back <span id="userPhone">84480 29264</span></span>
+                    <span class="welcome-text">Hey! Welcome back <span id="userPhone">9625761902</span></span>
                     <button class="edit-btn">Edit</button>
                 </div>
             </div>
@@ -368,10 +402,10 @@
                     <button class="edit-btn">Edit</button>
                 </div>
                 <div class="address-text" id="deliveryAddress">
-                    H\303 tower H arihant abode, GAUTAM BUDDHA NAGAR, UTTAR PRADESH, 203207
+                    Golden -1, shop no T3-910 Block-T3, Sector-Techzone IV, Greater Noida, Bisrakh, Gautam Buddha Nagar, Bishrakh, Uttar Pradesh, India, 201306
                 </div>
                 <div class="contact-info" id="contactInfo">
-                    arushinair009@gmail.com | 8448029264
+                    BBNPAYSOLUTION2025@GMAIL.COM | 9625761902
                 </div>
             </div>
             
@@ -426,15 +460,61 @@
             <!-- Footer -->
             <div class="checkout-footer">
                 <div class="footer-links">
-                    <a href="terms-conditions.html">T&C</a> | <a href="privacy-policy.html">Privacy</a>
+                    <a href="terms-conditions.html">Terms & Conditions</a> | <a href="privacy-policy.html">Privacy Policy</a>
                 </div>
-                <div class="security-badges">
-                    <span class="badge">PCI DSS Certified</span>
-                    <span class="badge">Secured Payments</span>
-                    <span class="badge">Verified Merchant</span>
-                </div>
-                <div class="powered-by">Powered By GoKwik</div>
             </div>
+        </div>
+    </div>
+
+    <!-- Address Modal -->
+    <div class="address-modal" id="addressModal">
+        <div class="address-modal-content">
+            <div class="checkout-header">
+                <div class="checkout-logo">Delivery Address</div>
+                <button class="close-btn" onclick="closeAddressModal()">&times;</button>
+            </div>
+            
+            <form class="address-form" id="addressForm" onsubmit="saveAddress(event)">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">Address *</label>
+                    <textarea id="address" name="address" required></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">City *</label>
+                        <input type="text" id="city" name="city" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="state">State *</label>
+                        <input type="text" id="state" name="state" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="pincode">Pincode *</label>
+                    <input type="text" id="pincode" name="pincode" required pattern="[0-9]{6}">
+                </div>
+                
+                <button type="submit" style="width: 100%; padding: 1rem; background: #1a1a1a; color: #ffffff; border: none; border-radius: 4px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.3s; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 1rem;" onmouseover="this.style.background='#333'" onmouseout="this.style.background='#1a1a1a'">
+                    Proceed to Pay
+                </button>
+            </form>
         </div>
     </div>
 
@@ -449,20 +529,20 @@
                             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                             <circle cx="12" cy="10" r="3"></circle>
                         </svg>
-                        <span>205, Queens Palace Housing Society Ground floor, Water-field Road Bandra west, Mumbai - 400050.</span>
+                        <span>Golden -1, shop no T3-910 Block-T3, Sector-Techzone IV, Greater Noida, Bisrakh, Gautam Buddha Nagar, Bishrakh, Uttar Pradesh, India, 201306</span>
                     </div>
                     <div class="contact-item">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                             <polyline points="22,6 12,13 2,6"></polyline>
                         </svg>
-                        <span>help@bbn.club</span>
+                        <span>BBNPAYSOLUTION2025@GMAIL.COM</span>
                     </div>
                     <div class="contact-item">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
                         </svg>
-                        <span>079652 18888</span>
+                        <span>BBNPAYSOLUTION2025@GMAIL.COM</span>
                     </div>
                 </div>
 
@@ -586,6 +666,9 @@
             cart.splice(index, 1);
             localStorage.setItem('cart', JSON.stringify(cart));
             loadCart();
+            if (typeof updateCartBadge === 'function') {
+                updateCartBadge();
+            }
         }
         
         function updateOrderSummary(cart) {
@@ -605,7 +688,7 @@
         
         document.addEventListener('DOMContentLoaded', loadCart);
         
-        function openCheckoutModal() {
+        function openAddressModal() {
             // Check if user is logged in
             const user = JSON.parse(localStorage.getItem('user') || '{}');
             if (!user.email) {
@@ -614,6 +697,56 @@
                 return;
             }
             
+            // Load saved address if exists
+            const savedAddress = JSON.parse(localStorage.getItem('deliveryAddress') || '{}');
+            if (savedAddress.fullName) {
+                document.getElementById('fullName').value = savedAddress.fullName || '';
+                document.getElementById('phone').value = savedAddress.phone || '';
+                document.getElementById('email').value = savedAddress.email || '';
+                document.getElementById('address').value = savedAddress.address || '';
+                document.getElementById('city').value = savedAddress.city || '';
+                document.getElementById('state').value = savedAddress.state || '';
+                document.getElementById('pincode').value = savedAddress.pincode || '';
+            } else {
+                // Pre-fill with user data if available
+                document.getElementById('fullName').value = user.name || '';
+                document.getElementById('phone').value = user.phone || '';
+                document.getElementById('email').value = user.email || '';
+            }
+            
+            // Show address modal
+            document.getElementById('addressModal').classList.add('show');
+        }
+        
+        function closeAddressModal() {
+            document.getElementById('addressModal').classList.remove('show');
+        }
+        
+        function saveAddress(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const addressData = {
+                fullName: document.getElementById('fullName').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                address: document.getElementById('address').value,
+                city: document.getElementById('city').value,
+                state: document.getElementById('state').value,
+                pincode: document.getElementById('pincode').value
+            };
+            
+            // Save to localStorage
+            localStorage.setItem('deliveryAddress', JSON.stringify(addressData));
+            
+            // Close address modal
+            closeAddressModal();
+            
+            // Open checkout modal
+            openCheckoutModal();
+        }
+        
+        function openCheckoutModal() {
             // Show modal
             document.getElementById('checkoutModal').classList.add('show');
             
@@ -621,6 +754,22 @@
             loadUserInfo();
             const total = calculateOrderTotal();
             updatePaymentOptions(total);
+            
+            // Update delivery address display
+            const savedAddress = JSON.parse(localStorage.getItem('deliveryAddress') || '{}');
+            if (savedAddress.address) {
+                const addressText = `${savedAddress.address}, ${savedAddress.city}, ${savedAddress.state}, ${savedAddress.pincode}`;
+                document.getElementById('deliveryAddress').textContent = addressText;
+                const email = savedAddress.email || 'BBNPAYSOLUTION2025@GMAIL.COM';
+                const phone = savedAddress.phone || '9625761902';
+                document.getElementById('contactInfo').textContent = `${email} | ${phone}`;
+            } else {
+                // Use default contact info if no address saved
+                const contactInfoEl = document.getElementById('contactInfo');
+                if (contactInfoEl) {
+                    contactInfoEl.textContent = 'BBNPAYSOLUTION2025@GMAIL.COM | 9625761902';
+                }
+            }
         }
         
         function closeCheckoutModal() {
@@ -685,12 +834,17 @@
         // Load user info if logged in
         function loadUserInfo() {
             const user = JSON.parse(localStorage.getItem('user') || '{}');
-            if (user.phone) {
-                document.getElementById('userPhone').textContent = user.phone;
+            const userPhoneEl = document.getElementById('userPhone');
+            const contactInfoEl = document.getElementById('contactInfo');
+            
+            // Use user data if available, otherwise use defaults
+            if (userPhoneEl) {
+                userPhoneEl.textContent = user.phone || '9625761902';
             }
-            if (user.email) {
-                const contactInfo = document.getElementById('contactInfo');
-                contactInfo.textContent = `${user.email} | ${user.phone || ''}`;
+            if (contactInfoEl) {
+                const email = user.email || 'BBNPAYSOLUTION2025@GMAIL.COM';
+                const phone = user.phone || '9625761902';
+                contactInfoEl.textContent = `${email} | ${phone}`;
             }
             if (user.address) {
                 document.getElementById('deliveryAddress').textContent = user.address;

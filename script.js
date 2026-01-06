@@ -55,6 +55,7 @@ function handleBuyNow() {
     };
     cart.push(cartItem);
     localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartBadge();
     
     // Redirect to checkout
     window.location.href = 'checkout.html';
@@ -95,6 +96,7 @@ function addToCart() {
     localStorage.setItem('cart', JSON.stringify(cart));
     
     console.log('Added to cart:', cartItem);
+    updateCartBadge();
 }
 
 function addToWishlist() {
@@ -138,6 +140,7 @@ function addToWishlist() {
     }
     
     console.log('Added to wishlist:', wishlistItem);
+    updateWishlistBadge();
 }
 
 function showWishlistNotification(message) {
@@ -204,4 +207,50 @@ if (!document.querySelector('#wishlist-notification-styles')) {
         }
     `;
     document.head.appendChild(style);
+}
+
+// Badge update functions
+function updateCartBadge() {
+    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+    const badge = document.getElementById('cart-badge');
+    if (badge) {
+        const count = cart.length;
+        badge.textContent = count;
+        if (count > 0) {
+            badge.classList.remove('hidden');
+        } else {
+            badge.classList.add('hidden');
+        }
+    }
+}
+
+function updateWishlistBadge() {
+    const wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+    const badge = document.getElementById('wishlist-badge');
+    if (badge) {
+        const count = wishlist.length;
+        badge.textContent = count;
+        if (count > 0) {
+            badge.classList.remove('hidden');
+        } else {
+            badge.classList.add('hidden');
+        }
+    }
+}
+
+// Update badges on page load
+if (typeof document !== 'undefined') {
+    document.addEventListener('DOMContentLoaded', function() {
+        updateCartBadge();
+        updateWishlistBadge();
+    });
+    
+    // Also update immediately if DOM is already loaded
+    if (document.readyState === 'loading') {
+        // DOM is still loading, wait for DOMContentLoaded
+    } else {
+        // DOM is already loaded
+        updateCartBadge();
+        updateWishlistBadge();
+    }
 }

@@ -1615,8 +1615,9 @@ body {
 .logo {
     display: flex;
     align-items: center;
-    justify-content: center;
-    grid-column: 2;
+    justify-content: flex-start;
+    grid-column: 1;
+    justify-self: start;
 }
 
 .header-icons {
@@ -1654,6 +1655,33 @@ body {
 .header-icons a:hover svg,
 .header-icons svg:hover {
     color: #DC2626;
+}
+
+/* Badge for cart and wishlist counts */
+.header-icons a {
+    position: relative;
+}
+
+.icon-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #DC2626;
+    color: #ffffff;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 600;
+    min-width: 18px;
+    padding: 0 2px;
+}
+
+.icon-badge.hidden {
+    display: none;
 }
 
 /* Hero Section */
